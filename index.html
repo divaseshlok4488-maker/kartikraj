@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gym Member Register</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+}
+
+.container{
+width:350px;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:80px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+input{
+width:100%;
+padding:8px;
+margin:8px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#28a745;
+color:white;
+border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Gym Member Register</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<input type="number" id="age" placeholder="Enter Age">
+
+<input type="text" id="mobile" placeholder="Mobile Number">
+
+<input type="text" id="plan" placeholder="Membership Plan">
+
+<button onclick="register()">Register</button>
+
+</div>
+
+<script>
+
+function register(){
+
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+let mobile=document.getElementById("mobile").value;
+let plan=document.getElementById("plan").value;
+
+let member={
+name:name,
+age:age,
+mobile:mobile,
+plan:plan
+};
+
+localStorage.setItem(mobile,JSON.stringify(member));
+
+alert("Member Registered Successfully");
+
+}
+
+</script>
+<title>Gym Members</title>
+
+<style>
+table{
+border-collapse:collapse;
+width:80%;
+margin:auto;
+}
+
+th,td{
+border:1px solid black;
+padding:10px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">Registered Members</h2>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Mobile</th>
+<th>Plan</th>
+</tr>
+
+<tbody id="data"></tbody>
+
+</table>
+
+<script>
+
+for(let i=0;i<localStorage.length;i++){
+
+let key=localStorage.key(i);
+let member=JSON.parse(localStorage.getItem(key));
+
+let row=`
+<tr>
+<td>${member.name}</td>
+<td>${member.age}</td>
+<td>${member.mobile}</td>
+<td>${member.plan}</td>
+</tr>
+`;
+
+document.getElementById("data").innerHTML+=row;
+
+}
+
+</script>
+<title>Member Profile</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eee;
+}
+
+.profile{
+width:350px;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:80px;
+text-align:center;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="profile">
+
+<h2>Member Profile</h2>
+
+<input type="text" id="search" placeholder="Enter Mobile Number">
+<br><br>
+
+<button onclick="search()">View Profile</button>
+
+<h3 id="name"></h3>
+<p id="age"></p>
+<p id="mobile"></p>
+<p id="plan"></p>
+
+</div>
+
+<script>
+
+function search(){
+
+let mobile=document.getElementById("search").value;
+
+let member=JSON.parse(localStorage.getItem(mobile));
+
+document.getElementById("name").innerHTML="Name: "+member.name;
+document.getElementById("age").innerHTML="Age: "+member.age;
+document.getElementById("mobile").innerHTML="Mobile: "+member.mobile;
+document.getElementById("plan").innerHTML="Plan: "+member.plan;
+
+}
+
+</script>
+
+</body>
+</html>
